@@ -28,7 +28,6 @@ jobs:
         run: |
           BUILD_FILE=$(find extracted -name "build.gradle" -o -name "build.gradle.kts" | head -n 1)
           PROJECT_DIR=$(dirname "$BUILD_FILE")
-          JAVA_FILE="$PROJECT_DIR/src/main/java/com/astrove/ai/client/AstroveClient.java"
 
           python3 - << 'EOF'
           import os
@@ -40,7 +39,7 @@ jobs:
                       new_lines = []
                       for line in lines:
                           if "getChat().addMessage" in line:
-                              new_lines.append('  private void say(String s){ Minecraft mc = Minecraft.getInstance(); mc.execute(() -> { if (mc.player != null) mc.player.displayClientMessage(Component.literal("[ASTROVE] " + s), false); }); }\n')
+                              new_lines.append('  private void say(String s){ Minecraft mc = Minecraft.getInstance(); mc.execute(() -> { if (mc.player != null) mc.player.sendSystemMessage(Component.literal("[ASTROVE] " + s)); }); }\n')
                           else:
                               new_lines.append(line)
                       open(p, "w").writelines(new_lines)
